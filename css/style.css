@@ -1,0 +1,395 @@
+
+/*フォントの設定*/
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", "Noto Sans JP", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(120deg, #f3f6ff, #fdf3ff);
+  color: #222;
+}
+
+.center-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ロゴ */
+.logo-main {
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #6a5cff;
+  margin-bottom: 10px;
+  animation: fadeDown 0.8s ease;
+}
+
+.subtitle-main {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 40px;
+  animation: fadeDown 1s ease;
+}
+
+
+/* ボタン */
+.btn-link {
+  width: 100%;
+  text-decoration: none;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(90deg, #4f7cff, #8f2cff);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary.big {
+  font-size: 18px;
+  padding: 16px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(106,92,255,0.35);
+}
+
+.btn-outline {
+  width: 100%;
+  padding: 16px;
+  background: #fff;
+  border: 2px solid #6a5cff;
+  border-radius: 14px;
+  font-size: 18px;
+  color: #6a5cff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: #6a5cff;
+  color: #fff;
+  box-shadow: 0 12px 25px rgba(106,92,255,0.35);
+  transform: translateY(-3px);
+}
+
+/* フォーム */
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+textarea {
+  resize: none;
+  height: 100px;
+}
+
+
+/* タイムラインのトップ */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo-small {
+  font-size: 24px;
+  font-weight: bold;
+  color: #6a5cff;
+}
+
+/* タイムライン本体 */
+.timeline {
+  max-width: 600px;
+  margin: 30px auto;
+}
+
+.post-box,
+.post {
+  background: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* 投稿のヘッダー */
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.time {
+  color: #999;
+  font-size: 12px;
+}
+
+/* なんだこれ、わからん */
+.avatar {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #6a5cff, #a855f7);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.avatar.small {
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+}
+
+.avatar.big {
+  width: 80px;
+  height: 80px;
+  font-size: 32px;
+  margin: auto;
+}
+
+/* いいね機能？かな */
+.actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+/* いいねされたかどうかの判定 */
+.like-btn.liked {
+  color: red;
+  font-weight: bold;
+}
+
+.actions button:hover {
+  opacity: 0.8;
+}
+
+/* アニメーションらしい　フェード系 */
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* よくわかんない、ロゴ系？ */
+@media (max-width: 500px) {
+  .landing-card {
+    width: 90%;
+  }
+
+  .logo-main {
+    font-size: 48px;
+  }
+}
+/* ロゴとサブタイトル？かな */
+.app-logo {
+  font-size: 72px;
+  font-weight: 900;
+  color: #6a5cff;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+  animation: logoFloat 1s ease;
+}
+
+.app-subtitle {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 45px;
+  animation: fadeIn 1.2s ease;
+}
+
+/* カード系 */
+
+.landing-card {
+  width: 440px;
+  padding: 45px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+  animation: floatUp 1s ease;
+}
+/* ボタン */
+.btn-primary.big,
+.btn-secondary.big {
+  width: 100%;
+  padding: 18px;
+  font-size: 18px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* プライマリーボタンって書いてあった、わからん */
+.btn-primary.big {
+  background: linear-gradient(90deg, #4f7cff, #8f2cff);
+  color: #fff;
+  border: none;
+}
+
+.btn-primary.big:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(106,92,255,0.4);
+}
+
+/* 二個目のボタン */
+.btn-secondary.big {
+  background: #fff;
+  color: #6a5cff;
+  border: 2px solid #6a5cff;
+}
+
+.btn-secondary.big:hover {
+  background: #6a5cff;
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(106,92,255,0.35);
+}
+
+.btn-link {
+  width: 100%;
+  text-decoration: none;
+}
+/* アニメーション　フェードインとかっぽい */
+@keyframes logoFloat {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* スマホ用に？多分いらない */
+@media (max-width: 500px) {
+  .landing-card {
+    width: 90%;
+  }
+
+  .app-logo {
+    font-size: 56px;
+  }
+}
+/* わからん */
+.register-card {
+  width: 420px;
+  padding: 40px;
+  border-radius: 24px;
+  animation: floatUp 0.9s ease;
+}
+
+.card-title {
+  font-size: 26px;
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+/* フォーカスエフェクト、なんとなくわかる */
+input:focus {
+  outline: none;
+  border-color: #6a5cff;
+  box-shadow: 0 0 0 3px rgba(106,92,255,0.15);
+}
+/* リンクテキスト、予想できない */
+.link-text {
+  margin-top: 20px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.link-text a {
+  color: #6a5cff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link-text a:hover {
+  text-decoration: underline;
+}
+/* ログインのとこ */
+.login-card {
+  width: 420px;
+  padding: 40px;
+  border-radius: 24px;
+  animation: floatUp 0.9s ease;
+}
+
+/* textarea Postするところ */
+textarea.timeline-input{
+    width: 220px;
+    height: 80px;
+    resize: vertical;
+}
+
